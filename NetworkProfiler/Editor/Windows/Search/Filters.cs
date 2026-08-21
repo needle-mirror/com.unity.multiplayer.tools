@@ -98,7 +98,8 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
                 }),
                 new FilterType("t", ":", argument =>
                 {
-                    return row => row.TypeName.Contains(argument);
+                    // TypeName is always lower case, so an ordinal comparison would reject `t:RPC`
+                    return row => row.TypeName.IndexOf(argument, StringComparison.OrdinalIgnoreCase) >= 0;
                 }),
                 new FilterType("b", "<", argument =>
                 {

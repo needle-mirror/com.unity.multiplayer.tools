@@ -1,7 +1,7 @@
 * [Multiplayer Tools package](index.md)
 * [Install](install-tools.md)
 * [Multiplayer Tools window](tools-window.md)
-* [Profiler](profiler.md)
+* [Network Profiler](profiler.md)
 * [Runtime Network Stats Monitor](runtime-stats-monitor.md)
 * [Network Simulator](network-simulator.md)
 * [Network Scene Visualization](network-scene-vis.md)

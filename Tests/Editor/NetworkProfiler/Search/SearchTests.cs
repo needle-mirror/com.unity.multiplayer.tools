@@ -44,8 +44,15 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Tests.Editor
         [TestCase("t:rp", 4)]
         [TestCase("t:pcevent", 4)]
 
+        // Type filters are case insensitive, in both directions
+        [TestCase("t:RPC", 4)]
+        [TestCase("t:RpcEvent", 4)]
+        [TestCase("t:GameOb", 5)]
+        [TestCase("t:jern3zd", 1)]
+
         // Direction and type filters
         [TestCase("dir:in t:rpc", 3)]
+        [TestCase("dir:in t:RPC", 3)]
         [TestCase("dir:in t:game", 2)]
 
         // Byte count filters

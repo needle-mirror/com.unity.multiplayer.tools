@@ -196,7 +196,11 @@ namespace Unity.Multiplayer.Tools.Common
                     }
                     case PlayModeStateChange.ExitingPlayMode:
                     {
-                        Object.Destroy(m_Component);
+                        if (m_Component != null)
+                        {
+                             Object.DestroyImmediate(m_Component.gameObject);
+                             m_Component = null;
+                        }
                         break;
                     }
                 }

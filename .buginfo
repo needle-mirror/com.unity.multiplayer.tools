@@ -1,5 +1,2 @@
-system: jira
-server: jira.unity3d.com
-project: MTTB
-issuetype: Bug
+project: UUM
 package: Multiplayer Tools

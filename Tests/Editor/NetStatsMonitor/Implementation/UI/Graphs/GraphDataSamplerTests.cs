@@ -11,17 +11,17 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
             1f,
             new[] { 4, 5, 7, 9f },
             new[] { 4, 5, 7, 9f },
-            TestName = "Stride: 1 sample")]
+            TestName = "{m}(Stride: 1 sample)")]
         [TestCase(
             0.5f,
             new[] { 4, 5, 7, 9f },
             new[] { 4, 4, 5, 5, 7, 7, 9, 9f },
-            TestName = "Stride: 0.5 samples")]
+            TestName = "{m}(Stride: 0.5 samples)")]
         [TestCase(
             2f,
             new[] { 4, 5, 7, 9f },
             new[] { 4.5f, 8 },
-            TestName = "Stride: 2 samples")]
+            TestName = "{m}(Stride: 2 samples)")]
         [TestCase(
             0.75f,
             new[] { 4, 5, 7, 9f },
@@ -33,7 +33,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 9,
                 9,
             },
-            TestName = "Stride: 0.75 samples")]
+            TestName = "{m}(Stride: 0.75 samples)")]
         [TestCase(
             1.5f,
             new[] { 4, 5, 7, 9f },
@@ -42,7 +42,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 (0.5f * 5 + 1.0f * 7) / 1.5f,
                 9,
             },
-            TestName = "Stride: 1.5 samples")]
+            TestName = "{m}(Stride: 1.5 samples)")]
         [TestCase(
             4f,
             // Stat data is 20 random, non-zero digits
@@ -60,7 +60,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 (5 + 1 + 8 + 7) / 4f,
                 (3 + 4 + 8 + 3) / 4f,
             },
-            TestName = "Stride: 4 samples")]
+            TestName = "{m}(Stride: 4 samples)")]
         [TestCase(
             4.25f,
             // Stat data is 20 random, non-zero digits
@@ -78,7 +78,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 (0.25f * 5 + 1 + 8 + 7 + 1.00f * 3) / 4.25f,
                 (1.00f * 4 + 8 + 3)                 / 3.00f,
             },
-            TestName = "Stride: 4.25 samples")]
+            TestName = "{m}(Stride: 4.25 samples)")]
         public void SampleGauge_GivenInput_ProducesCorrectOutput(
             float stride,
             float[] input,
@@ -110,21 +110,21 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
             new[] { 4, 5, 7, 9f },
             new[] { 4, 5, 7, 9f },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 1s, Stride: 1 sample")]
+            TestName = "{m}(Interval: 1s, Stride: 1 sample)")]
         [TestCase(
             0.5f,
             new[] { 0, 1, 2, 3, 4d },
             new[] { 4, 5, 7, 9f },
             new[] { 4, 4, 5, 5, 7, 7, 9, 9f },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 1s, Stride: 0.5 samples")]
+            TestName = "{m}(Interval: 1s, Stride: 0.5 samples)")]
         [TestCase(
             2f,
             new[] { 0, 1, 2, 3, 4d },
             new[] { 4, 5, 7, 9f },
             new[] { 4.5f, 8f },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 1s, Stride: 2 samples")]
+            TestName = "{m}(Interval: 1s, Stride: 2 samples)")]
         [TestCase(
             0.75f,
             new[] { 0, 1, 2, 3, 4d },
@@ -138,7 +138,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 9,
             },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 1s, Stride: 0.75 samples")]
+            TestName = "{m}(Interval: 1s, Stride: 0.75 samples)")]
         [TestCase(
             1.5f,
             new[] { 0, 1, 2, 3, 4d },
@@ -149,7 +149,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 9,
             },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 1s, Stride: 1.5 samples")]
+            TestName = "{m}(Interval: 1s, Stride: 1.5 samples)")]
 
         [TestCase(
             1f,
@@ -157,21 +157,21 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
             new[] { 4.0f, 5.0f, 7.0f, 9.0f },
             new[] { 16.0f, 20.0f, 28.0f, 36.0f },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 0.25s, Stride: 1 samples")]
+            TestName = "{m}(Interval: 0.25s, Stride: 1 samples)")]
         [TestCase(
             0.5f,
             new[] { 0.00, 0.50, 1.00, 1.50, 2.00 },
             new[] { 4.0f, 5.0f, 7.0f, 9.0f },
             new[] { 8.0f, 8.0f, 10.0f, 10.0f, 14.0f, 14.0f, 18.0f, 18.0f },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 0.5s, Stride: 0.5 samples")]
+            TestName = "{m}(Interval: 0.5s, Stride: 0.5 samples)")]
         [TestCase(
             2f,
             new[] { 0, 2, 4, 6, 8d },
             new[] { 4, 5, 7, 9f },
             new[] { 2.25f, 4f },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 2s, Stride: 2 samples")]
+            TestName = "{m}(Interval: 2s, Stride: 2 samples)")]
         [TestCase(
             0.75f,
             new[] { 0, 4, 8, 12, 16d },
@@ -185,7 +185,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 0.25f * 9,
             },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 4s, Stride: 0.75 samples")]
+            TestName = "{m}(Interval: 4s, Stride: 0.75 samples)")]
         [TestCase(
             1.5f,
             new[] { 0, 8, 16, 24, 32d },
@@ -196,7 +196,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 0.125f * 9,
             },
             Category = "Regularly Spaced Timestamps",
-            TestName = "Interval: 8s, Stride = 1.5 samples")]
+            TestName = "{m}(Interval: 8s, Stride = 1.5 samples)")]
 
         [TestCase(
             1f,
@@ -204,21 +204,21 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
             new[] { 4, 5, 7, 9f },
             new[] { 32, 20, 14, 9f },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 1 sample")]
+            TestName = "{m}(Stride: 1 sample)")]
         [TestCase(
             0.5f,
             new[] { 0, 0.125, 0.375, 0.875, 1.875 },
             new[] { 4, 5, 7, 9f },
             new[] { 32, 32, 20, 20, 14, 14, 9, 9f },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 0.5 samples")]
+            TestName = "{m}(Stride: 0.5 samples)")]
         [TestCase(
             2f,
             new[] { 0, 0.125, 0.375, 0.875, 1.875 },
             new[] { 4, 5, 7, 9f },
             new[] { (4 + 5) / 0.375f, (7 + 9) / 1.5f },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 2 samples")]
+            TestName = "{m}(Stride: 2 samples)")]
         [TestCase(
             0.75f,
             new[] { 0, 0.125, 0.375, 0.875, 1.875 },
@@ -232,7 +232,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                  0.25f * 9              / (0.25f * 1.0f),
             },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 0.75 samples")]
+            TestName = "{m}(Stride: 0.75 samples)")]
         [TestCase(
             1.5f,
             new[] { 0, 0.125, 0.375, 0.875, 1.875 },
@@ -243,7 +243,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                  1.0f * 9             /  1.0f * 1.0f,
             },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 1.5 samples")]
+            TestName = "{m}(Stride: 1.5 samples)")]
 
         [TestCase(
             4f,
@@ -271,7 +271,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 (3 + 4 + 8 + 3) / (5 + 5 + 7 + 4f),
             },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 4 samples")]
+            TestName = "{m}(Stride: 4 samples)")]
         [TestCase(
             4.25f,
             // Intervals between each timestamp are 20 random, non-zero digits:
@@ -298,7 +298,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Tests.Implementation.Graphs
                 (1.00f * 4 + 8 + 3)                 / (1.00f * 5 + 7 + 4),
             },
             Category = "Irregularly Spaced Timestamps",
-            TestName = "Stride: 4.25 samples")]
+            TestName = "{m}(Stride: 4.25 samples)")]
         public void SampleCounter_GivenInput_ProducesCorrectOutput(
             float stride,
             double[] timeStamps,

@@ -4,6 +4,18 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [2.2.11] - 2026-08-21
+
+### Fixed
+
+- "Destroy may not be called from edit mode!" being logged when rapidly entering and exiting Play Mode.
+- The Network Profiler's `t:` search filter is now case insensitive, so the documented `t:RPC` example matches rows of type `rpc`.
+- The "Shading" foldout in the Network Visualization overlay not expanding after being collapsed while the overlay is docked in a Scene view toolbar.
+- The Network Visualization overlay settings popups flickering when expanding content resized the popup window.
+- Incorrect UI labels referenced on Network Profiler documentation page.
+
+### Obsolete
+
 ## [2.2.10] - 2026-07-27
 
 ### Fixed

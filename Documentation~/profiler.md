@@ -1,118 +1,102 @@
 # Network Profiler
 
-> [!NOTE]
-> This guide uses Unity 2021.3 LTS. On 2021.1 and below, the profiler outputs only simple statistics.
+Use the Network Profiler to measure the performance of your multiplayer application while it's running.
 
-Profiling is the process of measuring the performance of your game while it's running. It allows you to check your optimization points and control that your enhancements make a real difference.
+The Network Profiler extends the [Unity Profiler](https://docs.unity3d.com/Manual/Profiler.html) in the Unity Editor. The Unity Profiler measures CPU, GPU, and memory usage in your application, and the Network Profiler adds network traffic profiling for applications built with [Netcode for GameObjects](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/).
 
-In multiplayer game programming, you have three primary resources you need to keep under control:
+In multiplayer development, you need to manage three primary resources:
+
 - Bandwidth consumption
-- CPU
+- CPU usage
 - Latency
 
-These three resources are the three vertices of a triangle with a constant area. For example, reducing your bandwidth consumption will probably increase your CPU cost and latency by using compression algorithms or heavier serialization strategies.
+These three resources are interdependent, so a change that improves one usually costs you another. For example, compression algorithms and heavier serialization strategies reduce bandwidth consumption, but they increase CPU usage and latency. Lighter serialization strategies reduce CPU usage and latency, but they increase bandwidth consumption.
 
-For this article, we will only focus on bandwidth profiling. You can find the official profiler documentation for CPU [here](https://docs.unity3d.com/Manual/ProfilerCPU.html).
-
-Regarding latency, it's a whole topic in itself, but remember that we are talking about the time taken for sending a packet here, not the network latency. Thus, a simple StopWatch on your serialization and compression algorithms should be sufficient to measure the CPU latency you are introducing here.
+> [!NOTE]
+> The latency referred to here is the time taken to send a packet, not overall network latency, which is a function of many other factors.
 
 ## Prerequisites
 
-Starting from Unity 2021.1, the Unity Profiler can be extended with features to support profiling the network traffic of multiplayer games built using Netcode for Game Objects (Netcode). These features are available as part of the Network Profiler included in the Multiplayer Tools package. The Network Profiler enables you to profile the networking activity of your game in the same profiler that you use to profile CPU, GPU, and memory.
+To enable profiling support for Netcode for GameObjects, [install the Multiplayer Tools package](install-tools.md). The package adds two modules to the Unity Profiler:
 
-To enable profiling support for Netcode, [install the Multiplayer Tools package](install-tools.md).
+- **NGO Messages**: Network messages sent to the transport.
+- **NGO Objects**: Activity related to, and grouped by, NetworkObject instances.
 
-You should now see two additional modules in your profiler (**Window** > **Analysis** > **Profiler**):
-* Messages - Network messages sent to the transport
-* Objects - Activity related to, and grouped by, network objects
+## NGO Messages module
 
-> [!NOTE]
-> If you have the profiler window open when you install the tools package in 2020.3 or 2021.1, you may need to close and reopen the profiler window for the modules to appear. The network profiler samples its data by frame rate. Therefore, you may find the graphs a little spiky.
+The **NGO Messages** module contains the following counters.
 
-> [!NOTE]
-> Netcode for GameObjects does not update the legacy profiler modules **Network Messages** and **Network Operations**.
-
-## Messages module
-
-The following table includes the Messages the Netcode Profiler counts:
-
-| Message | Description |
+| **Counter** | **Description** |
 | -- | -- |
-| Total Bytes Sent | Total number of bytes sent during this frame |
-| Total Bytes Received | Total number of bytes received during this frame |
-| Named Message Bytes Sent | Total number of named message bytes sent to any connection in this frame |
-| Named Message Bytes Received | Total number of named message bytes received in this frame |
-| Unnamed Message Bytes Sent | Total number of unnamed message bytes sent to any connection in this frame |
-| Unnamed Message Bytes Received | Total number of unnamed message bytes received in this frame |
-| Scene Event Bytes Sent | Total number of scene event bytes sent during this frame |
-| Scene Event Bytes Received | Total number of scene event bytes received during this frame |
+| **Total Bytes Sent** | Total number of bytes sent during this frame. |
+| **Total Bytes Received** | Total number of bytes received during this frame. |
+| **Named Message Bytes Sent** | Total number of named message bytes sent to any connection in this frame. |
+| **Named Message Bytes Received** | Total number of named message bytes received in this frame. |
+| **Unnamed Message Bytes Sent** | Total number of unnamed message bytes sent to any connection in this frame. |
+| **Unnamed Message Bytes Received** | Total number of unnamed message bytes received in this frame. |
+| **Scene Event Bytes Sent** | Total number of scene event bytes sent during this frame. |
+| **Scene Event Bytes Received** | Total number of scene event bytes received during this frame. |
 
 > [!NOTE]
-> Messages sent to the local client (for example, a server in host mode sending RPCs to itself) appears greyed-out in the profiler to indicate that they may not actually be sent over the network.
+> Messages sent to the local client (for example, a server in host mode sending RPCs to itself) appear grayed out in the Profiler to indicate that they might not be sent over the network.
 
-## Objects module
+## NGO Objects module
 
-The following table includes the Objects the Netcode Profiler counts:
+The **NGO Objects** module contains the following counters.
 
-| Object | Description |
+| **Counter** | **Description** |
 | -- | -- |
-| Rpc Bytes Sent | Total number of remote procedure calls (RPCs) sent in this frame |
-| Rpc Bytes Received | Total number of remote procedure calls (RPCs) received in this frame |
-| Network Variable Delta Sent | Total number of network variables sent as a first-time update for an object |
-| Network Variable Delta Received | Total number of network variables sent as a delta |
-| Object Spawned Sent | Total number of spawned objects sent in this frame |
-| Object Spawned Received | Total number of spawned objects received in this frame |
-| Object Destroyed Sent | Total number of destroyed objects sent in this frame |
-| Object Destroyed Received | Total number of destroyed objects received in this frame |
-| Ownership Change Sent | Total number of ownership changes sent |
-| Ownership Change Received | Total number of ownership changes received |
-
-## Known issues for versions below 2021.2
-
-* The profiler modules can be removed from the profiler by either using the **Restore Defaults** functionality or manually removing them. You can re-add them by re-opening the editor or recompiling a script.
-
-* If you remove the tools package, the profiler modules remain in the profiler but aren't functional. You can remove them by using the **Restore Defaults** functionality or manually removing them.
+| **Rpc Bytes Sent** | Total number of bytes sent for remote procedure calls (RPCs) during this frame. |
+| **Rpc Bytes Received** | Total number of bytes received for remote procedure calls (RPCs) during this frame. |
+| **Network Variable Bytes Sent** | Total number of bytes sent for network variable updates during this frame. |
+| **Network Variable Bytes Received** | Total number of bytes received for network variable updates during this frame. |
+| **Object Spawned Bytes Sent** | Total number of bytes sent for object spawn messages during this frame. |
+| **Object Spawned Bytes Received** | Total number of bytes received for object spawn messages during this frame. |
+| **Object Destroyed Bytes Sent** | Total number of bytes sent for object destroy messages during this frame. |
+| **Object Destroyed Bytes Received** | Total number of bytes received for object destroy messages during this frame. |
+| **Ownership Change Bytes Sent** | Total number of bytes sent for ownership change messages during this frame. |
+| **Ownership Change Bytes Received** | Total number of bytes received for ownership change messages during this frame. |
 
 ## Best practices
 
-The profiler tool is capable of providing a lot of information and can be intimidating to determine the best strategy for optimization. Use the following best practices to make your optimization process easier.
+The Network Profiler reports a large amount of data, which can make it hard to choose an optimization strategy. Use the following best practices to make your optimization process easier.
 
-### Module elements and filtering results
+### Filter results
 
 You can use the following filter rules to narrow your search results:
 
-| Rule | Description |
+| **Rule** | **Description** |
 | -- | -- |
-| t: | Filters by type |
-| dir:in | Filters anything with bytes received |
-| dir:out | Filters anything with bytes sent |
-| b>N | Filters all events with bytes greater than N (N being an integer) |
-| b<N | Filters all events with bytes less than N (N being an integer) |
+| `t:<type>` | Filters by the value in the type column. For example, `t:RPC`. |
+| `dir:in` | Filters to received bytes only. |
+| `dir:out` | Filters to sent bytes only. |
+| `b<N` | Filters to events with fewer than `N` bytes. |
+| `b<=N` | Filters to events with `N` bytes or fewer. |
+| `b>N` | Filters to events with more than `N` bytes. |
+| `b>=N` | Filters to events with `N` bytes or more. |
+| `b==N` | Filters to events with exactly `N` bytes. |
+| `b!=N` | Filters to events that don't have `N` bytes. |
 
 You can combine these rules to continue narrowing your results.
 
-Double-clicking on an element shows it in the Unity hierarchy tab.
+To show a NetworkObject in the **Hierarchy** window, double-click it.
 
 ### Hide unnecessary content
 
-You can hide profiler data to focus only on information you are interested in.
+You can hide profiler data to focus only on the information you're interested in.
 
-1. In the Profiler window, select the dropdown arrow for **Profiler Modules** and check only the modules you would like to focus on. For example, the **Messages** and **Objects** modules.
+To show only the network profiler modules, in the **Profiler** window open **Profiler Modules** and enable **NGO Messages** and **NGO Objects**.
 
-### Profiling a development build of your game
+### Profile a development build
 
-For the most accurate results, you want to profile your game as a development build on the target hardware whenever possible. To profile a development build of your game on Windows, OS X, Linux, or WebGL, see [Profile your application on a target platform](https://docs.unity3d.com/Manual/profiler-profiling-applications.html) for more information.
+For the most accurate results, profile your application as a development build on the target hardware. For information about profiling a development build on Windows, macOS, Linux, WebGL, iOS, or Android, refer to [Profile your application on a target platform](https://docs.unity3d.com/Manual/profiling-target-device.html).
 
-For iOS and Android, see [Profiling on mobile devices](https://docs.unity3d.com/Manual/profiler-profiling-applications.html).
+### Profile in the Unity Editor
 
-### Profiling inside the Unity Editor
-
-When it's more useful to have a broader sense of performance quickly than high accuracy, you want to profile inside the Unity editor. For example, you may try enabling and disabling multiple GameObjects at runtime to determine the culprit for a performance problem.
-
-To profile inside the Unity editor, see [Profiling in the Unity Editor](https://docs.unity3d.com/Manual/profiler-profiling-applications.html) for more information.
+To get a broad sense of performance quickly rather than high accuracy, [profile in Play mode in the Editor](https://docs.unity3d.com/Manual/profiling-play-mode.html). For example, you can activate and deactivate multiple GameObjects at runtime to find the root of a performance problem.
 
 ### Iterate your optimization
 
-Every time you make  new feature or refactor an old one, profile your game. This allows you to compare each change with your performance to adjust for peak efficiency.
+Profile your application every time you add a feature or refactor an existing one. Comparing profiles before and after each change shows you the performance impact of that change.
 
-There are no definite rules with performance optimization. Profile your game regularly, investigate the nature of your optimization problems, experiment with different solutions, and measure the results of your changes.
+There are no definite rules with performance optimization. Profile your application regularly, investigate the nature of your optimization problems, experiment with different solutions, and measure the results of your changes.

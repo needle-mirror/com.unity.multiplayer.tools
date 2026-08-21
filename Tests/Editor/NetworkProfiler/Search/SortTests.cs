@@ -59,8 +59,8 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Tests.Editor
             Assert.AreEqual(expected, list[0].Bytes.Sent);
         }
 
-        [TestCase(SortDirection.BytesReceivedAscending, 0, TestName = "SortAndExpand_BytesReceivedAscending_EnsuresCorrectSortingAndFoldout")]
-        [TestCase(SortDirection.BytesReceivedDescending, 12, TestName = "SortAndExpand_BytesReceivedDescending_EnsuresCorrectSortingAndFoldout")]
+        [TestCase(SortDirection.BytesReceivedAscending, 0, TestName = "{m}(SortAndExpand_BytesReceivedAscending_EnsuresCorrectSortingAndFoldout)")]
+        [TestCase(SortDirection.BytesReceivedDescending, 12, TestName = "{m}(SortAndExpand_BytesReceivedDescending_EnsuresCorrectSortingAndFoldout)")]
         public void Sort_And_Expand_Test(SortDirection direction, int expected)
         {
             var list = new List<IRowData>(TestSearchDataList);
@@ -103,10 +103,10 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Tests.Editor
             Assert.IsTrue(detailsViewFoldoutState.IsFoldedOut(treeViewElementId0));
         }
 
-        [TestCase(SortDirection.BytesReceivedAscending, 0, TestName = "SortAndFold_BytesReceivedAscending_EnsuresCorrectOrderAndFoldout")]
-        [TestCase(SortDirection.BytesReceivedDescending, 12, TestName = "SortAndFold_BytesReceivedDescending_EnsuresCorrectOrderAndFoldout")]
-        [TestCase(SortDirection.BytesSentAscending, 0, TestName = "SortAndContract_BytesSentAscending_EnsuresCorrectOrderAndFoldout")]
-        [TestCase(SortDirection.BytesSentDescending, 8, TestName = "SortAndContract_BytesSentDescending_EnsuresCorrectOrderAndFoldout")]
+        [TestCase(SortDirection.BytesReceivedAscending, 0, TestName = "{m}(SortAndFold_BytesReceivedAscending_EnsuresCorrectOrderAndFoldout)")]
+        [TestCase(SortDirection.BytesReceivedDescending, 12, TestName = "{m}(SortAndFold_BytesReceivedDescending_EnsuresCorrectOrderAndFoldout)")]
+        [TestCase(SortDirection.BytesSentAscending, 0, TestName = "{m}(SortAndContract_BytesSentAscending_EnsuresCorrectOrderAndFoldout)")]
+        [TestCase(SortDirection.BytesSentDescending, 8, TestName = "{m}(SortAndContract_BytesSentDescending_EnsuresCorrectOrderAndFoldout)")]
         public void SortAndContract_SamePath_GivenSortDirection_EnsuresCorrectOrderAndFoldout(SortDirection direction, int expected)
         {
             var list = new List<IRowData>(TestSearchDataList);
@@ -126,10 +126,10 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Tests.Editor
             Assert.IsFalse(isFoldedOut);
         }
 
-        [TestCase(SortDirection.BytesReceivedAscending, 0, TestName = "SortAndContract_BytesReceivedAscending_EnsuresCorrectOrderAndFoldout")]
-        [TestCase(SortDirection.BytesReceivedDescending, 12, TestName = "SortAndContract_BytesReceivedDescending_EnsuresCorrectOrderAndFoldout")]
-        [TestCase(SortDirection.BytesSentAscending, 0, TestName = "SortAndContract_BytesSentAscending_EnsuresCorrectOrderAndFoldout")]
-        [TestCase(SortDirection.BytesSentDescending, 8, TestName = "SortAndContract_BytesSentDescending_EnsuresCorrectOrderAndFoldout")]
+        [TestCase(SortDirection.BytesReceivedAscending, 0, TestName = "{m}(SortAndContract_BytesReceivedAscending_EnsuresCorrectOrderAndFoldout)")]
+        [TestCase(SortDirection.BytesReceivedDescending, 12, TestName = "{m}(SortAndContract_BytesReceivedDescending_EnsuresCorrectOrderAndFoldout)")]
+        [TestCase(SortDirection.BytesSentAscending, 0, TestName = "{m}(SortAndContract_BytesSentAscending_EnsuresCorrectOrderAndFoldout)")]
+        [TestCase(SortDirection.BytesSentDescending, 8, TestName = "{m}(SortAndContract_BytesSentDescending_EnsuresCorrectOrderAndFoldout)")]
         public void SortAndContract_GivenSortDirection_EnsuresCorrectOrderAndFoldout(SortDirection direction, int expected)
         {
             var list = new List<IRowData>(TestSameNameData);
