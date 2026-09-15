@@ -1,8 +1,6 @@
 using System;
 using Unity.Multiplayer.Tools.Common.Helpers;
 using Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow.Analytics;
-using UnityEditor;
-using UnityEngine;
 
 namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
 {
@@ -20,10 +18,11 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
         public void Open()
         {
             InteractedAnalyticHelper.Send(Name);
-            var go = new GameObject("Network Simulator");
-            go.AddComponent<NetworkSimulator.Runtime.NetworkSimulator>();
-            Undo.RegisterCreatedObjectUndo(go, "Add Network Simulator to scene");
-            EditorGUIUtility.PingObject(go);
+            SceneToolInstance.SelectExistingOrCreate<NetworkSimulator.Runtime.NetworkSimulator>(
+                "Network Simulator",
+                "This scene already has a Network Simulator, so it has been selected instead of adding " +
+                "another. Every Network Simulator drives the same network transport, so only one should be " +
+                "enabled at a time.");
         }
 #else
         public bool IsAvailable => false;

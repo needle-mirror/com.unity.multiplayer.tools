@@ -2,8 +2,6 @@ using System;
 using Unity.Multiplayer.Tools.Common.Helpers;
 using Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow.Analytics;
 using Unity.Multiplayer.Tools.NetStatsMonitor;
-using UnityEditor;
-using UnityEngine;
 
 namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
 {
@@ -21,10 +19,11 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
         public void Open()
         {
             InteractedAnalyticHelper.Send(Name);
-            var go = new GameObject("Runtime Network Stats Monitor");
-            go.AddComponent<RuntimeNetStatsMonitor>();
-            Undo.RegisterCreatedObjectUndo(go, "Add Runtime Network Stats Monitor to scene");
-            EditorGUIUtility.PingObject(go);
+            SceneToolInstance.SelectExistingOrCreate<RuntimeNetStatsMonitor>(
+                "Runtime Network Stats Monitor",
+                "This scene already has a Runtime Network Stats Monitor, so it has been selected instead of " +
+                "adding another. Add the component manually to display a second monitor with its own " +
+                "configuration and position.");
         }
 #else
         public bool IsAvailable => false;

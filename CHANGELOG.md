@@ -4,6 +4,18 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [2.2.12] - 2026-09-15
+
+### Added
+
+- A warning when more than one Network Simulator is enabled, since they all drive the same network transport and only the most recently enabled one takes effect.
+
+### Fixed
+
+- A NullReferenceException in the NGO adapter on the first Play Mode entry after a domain reload with fast enter playmode (regression in 2.2.9).
+- The "Add to Scene" buttons in the Multiplayer Tools window adding a duplicate Network Simulator or Runtime Network Stats Monitor instead of selecting the one already in the scene.
+- Disabling a Network Simulator clearing the simulated network conditions of another Network Simulator that was still enabled.
+
 ## [2.2.11] - 2026-08-21
 
 ### Fixed

@@ -58,6 +58,10 @@ namespace Unity.Multiplayer.Tools.NetworkSimulator.Runtime
         bool m_CachedScenarioIsPaused;
         ScenarioPlaybackState m_ScenarioPlaybackState = ScenarioPlaybackState.Initial;
 
+        /// Enabled simulators in enable order. Every simulator writes to the same shared transport
+        /// parameters, so only the last entry's parameters are actually in effect.
+        static readonly List<NetworkSimulator> s_EnabledSimulators = new();
+
         // Analytics
         internal bool UsedEditorGUI;
         private string m_LastPresetName;
@@ -262,10 +266,48 @@ namespace Unity.Multiplayer.Tools.NetworkSimulator.Runtime
 #endif
         }
 
+        void RegisterAsEnabled()
+        {
+            s_EnabledSimulators.RemoveAll(simulator => simulator == null);
+            if (!s_EnabledSimulators.Contains(this))
+            {
+                s_EnabledSimulators.Add(this);
+            }
+
+            if (s_EnabledSimulators.Count > 1)
+            {
+                var names = string.Join(", ", s_EnabledSimulators.Select(simulator => simulator.name));
+                Debug.LogWarning(
+                    $"Found {s_EnabledSimulators.Count} enabled {nameof(NetworkSimulator)} components " +
+                    $"({names}). They all drive the same network transport, so only the parameters of the " +
+                    "most recently enabled one take effect. Enable a single Network Simulator instead.",
+                    this);
+            }
+        }
+
+        void UnregisterAsEnabled()
+        {
+            s_EnabledSimulators.RemoveAll(simulator => simulator == null || simulator == this);
+            if (s_EnabledSimulators.Count == 0)
+            {
+                return;
+            }
+
+            // Disabling just pushed a cleared parameter set to the shared transport, which would otherwise
+            // also clear the conditions simulated by the simulators that are still enabled.
+            var lastEnabled = s_EnabledSimulators[s_EnabledSimulators.Count - 1];
+            if (lastEnabled != null)
+            {
+                lastEnabled.UpdateLiveParameters(true);
+            }
+        }
+
         void OnEnable()
         {
 
             SetUsedEditorReset();
+
+            RegisterAsEnabled();
 
             if (m_CachedPreset != null)
             {
@@ -305,6 +347,8 @@ namespace Unity.Multiplayer.Tools.NetworkSimulator.Runtime
             }
 
             NetworkAdapters.OnAdapterAdded -= NetworkAdapterAdded;
+
+            UnregisterAsEnabled();
         }
 
         void OnDestroy()

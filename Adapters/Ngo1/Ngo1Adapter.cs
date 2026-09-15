@@ -114,7 +114,7 @@ namespace Unity.Multiplayer.Tools.Adapters.Ngo1
                     m_ClientIds.Add((ClientId)m_NetworkManager.ConnectedClientsIds[i]);
                 }
             }
-            else if (m_NetworkManager.SpawnManager != null)
+            else if (m_NetworkManager.SpawnManager?.OwnershipToObjectsTable != null)
             {
                 // NetworkManager.ConnectedClientsIds is only available on the server
                 foreach (var (clientId, clientNetworkObjects) in m_NetworkManager.SpawnManager.OwnershipToObjectsTable)
