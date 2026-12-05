@@ -6,6 +6,9 @@ using Unity.Multiplayer.Tools.MetricTypes;
 using Unity.Netcode;
 using Unity.Netcode.TestHelpers.Runtime;
 using UnityEngine.TestTools;
+#if COM_UNITY_NETCODE_FOR_GAMEOBJECTS_V3_X_X
+using NetworkMetrics = Unity.Netcode.ToolsNetworkMetrics;
+#endif
 
 namespace Unity.Multiplayer.Tools.GameObjects.Tests
 {

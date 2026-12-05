@@ -31,19 +31,9 @@
             "define": "COM_UNITY_NETCODE_FOR_GAMEOBJECTS_V2_4_X"
         },
         {
-            "name": "com.unity.multiplayer.tools",
-            "expression": "",
-            "define": "MULTIPLAYER_TOOLS"
-        },
-        {
-            "name": "Unity",
-            "expression": "(0,2022.2.0a5)",
-            "define": "UNITY_UNET_PRESENT"
-        },
-        {
-            "name": "com.unity.multiplayer.tools",
-            "expression": "1.0.0-pre.7",
-            "define": "MULTIPLAYER_TOOLS_1_0_0_PRE_7"
+            "name": "com.unity.netcode.gameobjects",
+            "expression": "3.0.0",
+            "define": "COM_UNITY_NETCODE_FOR_GAMEOBJECTS_V3_X_X"
         },
         {
             "name": "com.unity.modules.physics",

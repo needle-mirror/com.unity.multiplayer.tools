@@ -36,7 +36,7 @@ namespace Unity.Multiplayer.Tools.Context
                 Application.quitting -= DisableRuntimeContexts;
                 DisableRuntimeContexts();
             }
-            
+
             s_Contexts = ContextsDefinition.GetContextsDefinitions();
 #if UNITY_EDITOR && !UNITY_MP_TOOLS_SIMULATE_BUILD
             EnableEditorContexts();

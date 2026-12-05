@@ -24,6 +24,7 @@ using System.Runtime.CompilerServices;
 // Test assemblies
 #if UNITY_INCLUDE_TESTS
 [assembly: InternalsVisibleTo("TestProject.Netcode.GameObjejct.Runtime.Tests")]
+[assembly: InternalsVisibleTo("TestProject.Netcode.GameObject.Runtime.Tests")]
 [assembly: InternalsVisibleTo("Unity.Multiplayer.Tools.GameObjects.Tests")]
 [assembly: InternalsVisibleTo("Unity.Multiplayer.Tools.MetricTypes.Tests.Editor")]
 [assembly: InternalsVisibleTo("Unity.Multiplayer.Tools.NetworkProfiler.Tests.Editor")]

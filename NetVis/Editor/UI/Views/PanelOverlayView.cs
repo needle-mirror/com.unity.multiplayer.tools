@@ -14,7 +14,7 @@ namespace Unity.Multiplayer.Tools.NetVis.Editor.UI
     class PanelOverlayView : InjectedVisualElement<PanelOverlayView>
     {
         const string k_SettingsPanelOpenKey = "NetVis.SettingsPanelOpen";
-        
+
         [UxmlQuery] BandwidthConfigurationView BandwidthConfigurationView;
         [UxmlQuery] OwnershipConfigurationView OwnershipConfigurationView;
         [UxmlQuery] CommonSettingsView CommonSettingsView;

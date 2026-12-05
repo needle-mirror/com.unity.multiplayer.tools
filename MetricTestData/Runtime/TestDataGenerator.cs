@@ -19,7 +19,7 @@ namespace Unity.Multiplayer.Tools.MetricTestData
             m_Random = random;
 
             m_GameObjects = Enumerable.Range(0, nbGameObjects)
-                .Select(x => new NetworkObjectIdentifier(m_DataDefinition.GenerateGameObjectName(), (ulong) x))
+                .Select(x => new NetworkObjectIdentifier(m_DataDefinition.GenerateGameObjectName(), (ulong)x))
                 .ToList();
         }
 

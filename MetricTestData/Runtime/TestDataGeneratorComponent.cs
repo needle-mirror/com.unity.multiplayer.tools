@@ -38,15 +38,15 @@ namespace Unity.Multiplayer.Tools.MetricTestData
             switch (m_type)
             {
                 case TestDataGeneratorType.Client:
-                {
-                    m_Dispatcher.DispatchClientFrame();
-                    break;
-                }
+                    {
+                        m_Dispatcher.DispatchClientFrame();
+                        break;
+                    }
                 case TestDataGeneratorType.Server:
-                {
-                    m_Dispatcher.DispatchServerFrame();
-                    break;
-                }
+                    {
+                        m_Dispatcher.DispatchServerFrame();
+                        break;
+                    }
             }
         }
     }

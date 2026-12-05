@@ -25,7 +25,7 @@ namespace Unity.Multiplayer.Tools.Common.Visualization
         }
 
         [SerializeField]
-        SerializedDictionary<int, Color> colors = new ();
+        SerializedDictionary<int, Color> colors = new();
 
         /// <summary>
         /// Method to set a custom Color for a specific ID, automatically serialized to disk and synchronized between MPPM instances.
@@ -38,7 +38,7 @@ namespace Unity.Multiplayer.Tools.Common.Visualization
             EditorUtility.SetDirty(instance);
             instance.SaveIfDirty();
         }
-        
+
         /// <summary>
         /// Sets multiple custom colors at once.
         /// </summary>
@@ -72,7 +72,7 @@ namespace Unity.Multiplayer.Tools.Common.Visualization
         {
             return instance.colors[colorID];
         }
-        
+
         /// <summary>
         /// Retrieves all currently defined custom colors.
         /// </summary>
@@ -81,7 +81,7 @@ namespace Unity.Multiplayer.Tools.Common.Visualization
         {
             return new Dictionary<int, Color>(instance.colors);
         }
-        
+
         /// <summary>
         /// Removes the custom Color associated with the given Color ID and synchronizes the changes across instances.
         /// </summary>

@@ -105,7 +105,6 @@ namespace Unity.Multiplayer.Tools.GameObjects.Tests
         }
 
         [UnityTest]
-        [Ignore("https://jira.unity3d.com/browse/MTT-15089")]
         public IEnumerator TrackRpcReceivedMetricOnServer()
         {
             var waitForServerMetricsValues = new WaitForEventMetricValues<RpcEvent>(ServerMetrics.Dispatcher, NetworkMetricTypes.RpcReceived);
@@ -124,7 +123,6 @@ namespace Unity.Multiplayer.Tools.GameObjects.Tests
         }
 
         [UnityTest]
-        [Ignore("https://jira.unity3d.com/browse/MTT-15089")]
         public IEnumerator TrackRpcReceivedMetricOnClient()
         {
             var waitForClientMetricsValues = new WaitForEventMetricValues<RpcEvent>(FirstClientMetrics.Dispatcher, NetworkMetricTypes.RpcReceived);
@@ -141,6 +139,25 @@ namespace Unity.Multiplayer.Tools.GameObjects.Tests
             Assert.AreEqual(nameof(RpcTestComponent.MyClientRpc), rpcReceived.Name);
             Assert.AreEqual(nameof(RpcTestComponent), rpcReceived.NetworkBehaviourName);
             Assert.AreNotEqual(0, rpcReceived.BytesCount);
+        }
+
+        [UnityTest]
+        public IEnumerator TrackRpcReceivedMetricOnServerMatchesBytesSentByClient()
+        {
+            var waitForClientSentValues = new WaitForEventMetricValues<RpcEvent>(FirstClientMetrics.Dispatcher, NetworkMetricTypes.RpcSent);
+            var waitForServerReceivedValues = new WaitForEventMetricValues<RpcEvent>(ServerMetrics.Dispatcher, NetworkMetricTypes.RpcReceived);
+
+            m_PlayerNetworkObjects[FirstClient.LocalClientId][FirstClient.LocalClientId].GetComponent<RpcTestComponent>().MyServerRpc();
+
+            yield return waitForClientSentValues.WaitForMetricsReceived();
+            yield return waitForServerReceivedValues.WaitForMetricsReceived();
+
+            var clientRpcSentValues = waitForClientSentValues.AssertMetricValuesHaveBeenFound();
+            var serverRpcReceivedValues = waitForServerReceivedValues.AssertMetricValuesHaveBeenFound();
+            Assert.AreEqual(1, clientRpcSentValues.Count);
+            Assert.AreEqual(1, serverRpcReceivedValues.Count);
+
+            Assert.AreEqual(clientRpcSentValues.First().BytesCount, serverRpcReceivedValues.First().BytesCount);
         }
     }
 }

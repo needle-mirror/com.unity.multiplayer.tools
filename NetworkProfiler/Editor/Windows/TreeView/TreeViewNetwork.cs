@@ -106,8 +106,8 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
 
             foreach (var item in rootItems)
             {
-                SetExpandedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>) item);
-                SetSelectedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>) item);
+                SetExpandedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>)item);
+                SetSelectedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>)item);
             }
 
             UpdateMultiColumnTreeView(m_InnerTreeView);
@@ -132,8 +132,8 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
 
             foreach (var item in rootItems)
             {
-                SetExpandedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>) item);
-                SetSelectedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>) item);
+                SetExpandedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>)item);
+                SetSelectedStateRecursive(m_InnerTreeView, (TreeViewItem<IRowData>)item);
             }
 
             AddTreeView(m_InnerTreeView);
@@ -156,7 +156,7 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
             {
                 foreach (var child in item.children)
                 {
-                    SetExpandedStateRecursive(treeView, (TreeViewItem<IRowData>) child);
+                    SetExpandedStateRecursive(treeView, (TreeViewItem<IRowData>)child);
                 }
             }
         }
@@ -179,7 +179,7 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
             {
                 foreach (var child in item.children)
                 {
-                    SetSelectedStateRecursive(treeView, (TreeViewItem<IRowData>) child);
+                    SetSelectedStateRecursive(treeView, (TreeViewItem<IRowData>)child);
                 }
             }
         }
@@ -194,7 +194,7 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
             var childDataList = new List<TreeViewItemData<IRowData>>();
             foreach (var treeViewItemChild in node.children)
             {
-                var rowDataChild = (TreeViewItem<IRowData>) treeViewItemChild;
+                var rowDataChild = (TreeViewItem<IRowData>)treeViewItemChild;
                 var childData = ConvertToTreeViewItemData(rowDataChild);
 
                 childDataList.Add(childData);

@@ -94,7 +94,7 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
         static void EntityDecoratorHandler(EntityId entityId, Rect rect)
         {
             if (!s_Enabled) return;
-            s_TextStyle ??= new GUIStyle(EditorStyles.label) {padding = new RectOffset(0, 0, 0, 0)};
+            s_TextStyle ??= new GUIStyle(EditorStyles.label) { padding = new RectOffset(0, 0, 0, 0) };
 
             var gameObject = EditorUtility.EntityIdToObject(entityId) as GameObject;
             if (gameObject == null)
@@ -106,7 +106,7 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
         static void InstanceDecoratorHandler(int instanceID, Rect rect)
         {
             if (!s_Enabled) return;
-            s_TextStyle ??= new GUIStyle(EditorStyles.label) {padding = new RectOffset(0, 0, 0, 0)};
+            s_TextStyle ??= new GUIStyle(EditorStyles.label) { padding = new RectOffset(0, 0, 0, 0) };
 
             // InstanceIDToObject(int) is obsolete from 6000.3 (EntityIdToObject added in 6000.3.0).
 #if UNITY_6000_3_OR_NEWER

@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation
 {
+#if UNITY_MP_TOOLS_UI_CONTROLS
     class RnsmVisualElement : VisualElement
     {
         readonly Label m_Title = new Label();
@@ -179,4 +180,25 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation
             style.top = new Length(top, LengthUnit.Pixel);
         }
     }
+#else
+    class RnsmVisualElement : VisualElement
+    {
+        static bool s_MissingModuleWarningLogged;
+
+        public void UpdateConfiguration(NetStatsMonitorConfiguration configuration)
+        {
+            if (s_MissingModuleWarningLogged)
+            {
+                return;
+            }
+            s_MissingModuleWarningLogged = true;
+            Debug.LogWarning("The Runtime Network Stats Monitor can't display anything because the UIElements Controls " +
+                "built-in package (com.unity.modules.uielementscontrols) is disabled. Enable it in the Package Manager window.");
+        }
+
+        public void UpdateDisplayData(MultiStatHistory stats, EnumMap<SampleRate, bool> newDataAvailable, double time) { }
+        public void DisplayDataNotReceivedMessage(double secondsSinceDataReceived) { }
+        public void ApplyPosition(PositionConfiguration positionConfiguration) { }
+    }
+#endif
 }

@@ -187,7 +187,6 @@ namespace Unity.Multiplayer.Tools.GameObjects.Tests
             Assert.That(objectDestroyedSentMetricValues.Select(x => x.BytesCount), Has.All.Not.EqualTo(0));
         }
 
-#if MULTIPLAYER_TOOLS_1_0_0_PRE_7
         [UnityTest]
         public IEnumerator TrackNetworkObjectCountAfterSpawnOnServer()
         {
@@ -282,7 +281,6 @@ namespace Unity.Multiplayer.Tools.GameObjects.Tests
             // Nothing should be spawned on the client at this point
             Assert.AreEqual(0, value);
         }
-#endif
     }
 }
 #endif

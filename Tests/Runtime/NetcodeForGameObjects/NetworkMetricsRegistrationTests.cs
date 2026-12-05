@@ -6,13 +6,15 @@ using NUnit.Framework;
 using Unity.Multiplayer.Tools.MetricTypes;
 using Unity.Multiplayer.Tools.NetStats;
 using Unity.Netcode;
+#if COM_UNITY_NETCODE_FOR_GAMEOBJECTS_V3_X_X
+using NetworkMetrics = Unity.Netcode.ToolsNetworkMetrics;
+#endif
 
 namespace Unity.Multiplayer.Tools.GameObjects.Tests
 {
     internal class NetworkMetricsRegistrationTests
     {
-        private static Type[] s_MetricTypes = AppDomain.CurrentDomain.GetAssemblies().Where((c)=> c.GetName().Name == "Unity.Multiplayer.Tools.MetricTypes")
-            .SelectMany(x => x.GetTypes())
+        private static Type[] s_MetricTypes = typeof(INetworkMetricEvent).Assembly.GetTypes()
             .Where(x => x.GetInterfaces().Contains(typeof(INetworkMetricEvent)))
             .ToArray();
 

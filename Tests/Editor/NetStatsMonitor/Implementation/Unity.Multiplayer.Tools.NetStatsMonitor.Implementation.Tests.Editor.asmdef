@@ -28,6 +28,17 @@
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS"
     ],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "Unity",
+            "expression": "(,6999.0)",
+            "define": "UNITY_MP_TOOLS_UI_CONTROLS"
+        },
+        {
+            "name": "com.unity.modules.uielementscontrols",
+            "expression": "",
+            "define": "UNITY_MP_TOOLS_UI_CONTROLS"
+        }
+    ],
     "noEngineReferences": false
 }

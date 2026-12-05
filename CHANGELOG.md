@@ -4,6 +4,12 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [2.2.13] - 2026-12-05
+
+### Fixed
+- The **Create** > **Multiplayer** menu entries for the Network Simulator preset and Net Stats Monitor configuration assets showing unspaced class names instead of readable labels.
+- The NetStats IL post-processor not resolving core library types in assemblies compiled against .NET reference assemblies (for example when targeting .NET 10), because those split the core library across `System.Runtime`, `System.Collections` and others.
+
 ## [2.2.12] - 2026-09-15
 
 ### Added

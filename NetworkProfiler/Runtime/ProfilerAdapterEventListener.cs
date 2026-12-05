@@ -16,12 +16,12 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Runtime
 #if UNITY_EDITOR
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
         static void ResetStaticsOnLoad()
-        {            
+        {
             s_Initialized = false;
             s_UnsubscribeFromAllAdapters = null;
         }
 #endif
-        
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void SubscribeToAdapterAndMetricEvents()
         {

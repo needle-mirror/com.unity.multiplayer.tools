@@ -15,11 +15,11 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
 
 #if UNITY_NETCODE_GAMEOBJECTS_1_1_ABOVE
         public bool IsAvailable => true;
-        
+
         public string AvailabilityMessage => "Available";
 
         public string ButtonText => HierarchyWindowDecorator.Enabled ? "Disable" : "Enable";
-        
+
         public void Open()
         {
             HierarchyWindowDecorator.Enabled = !HierarchyWindowDecorator.Enabled;

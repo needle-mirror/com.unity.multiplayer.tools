@@ -64,7 +64,9 @@ namespace Unity.Multiplayer.Tools.NetVis.Editor.Visualization
 #if UNITY_SRP_CORE_14_OR_HIGHER
             RenderPipelineManager.endCameraRendering += RenderNetSceneVis;
 #else
+#pragma warning disable CS0618 // Camera.onPostRender is obsolete, but still needed for the Built-In Render Pipeline
             Camera.onPostRender += RenderNetSceneVis;
+#pragma warning restore CS0618
 #endif
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         }
@@ -79,7 +81,9 @@ namespace Unity.Multiplayer.Tools.NetVis.Editor.Visualization
 #if UNITY_SRP_CORE_14_OR_HIGHER
             RenderPipelineManager.endCameraRendering -= RenderNetSceneVis;
 #else
+#pragma warning disable CS0618 // Camera.onPostRender is obsolete, but still needed for the Built-In Render Pipeline
             Camera.onPostRender -= RenderNetSceneVis;
+#pragma warning restore CS0618
 #endif
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
         }

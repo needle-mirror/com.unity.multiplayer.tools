@@ -49,7 +49,7 @@ namespace Unity.Multiplayer.Tools.NetVis.Editor.UI
             {
                 return null;
             }
-            
+
             var iconTexture = EditorGUIUtility.IconContent(iconPath).image;
 #if UNITY_MP_TOOLS_DEV
             if (iconTexture == null)

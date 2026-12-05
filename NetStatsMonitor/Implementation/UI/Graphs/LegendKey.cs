@@ -1,3 +1,4 @@
+#if UNITY_MP_TOOLS_UI_CONTROLS
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -47,3 +48,4 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation
         }
     }
 }
+#endif

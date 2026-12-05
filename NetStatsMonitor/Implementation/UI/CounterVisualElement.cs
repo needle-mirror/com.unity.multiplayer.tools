@@ -1,3 +1,4 @@
+#if UNITY_MP_TOOLS_UI_CONTROLS
 using System;
 using System.Collections.Generic;
 using Unity.Multiplayer.Tools.NetStats;
@@ -204,3 +205,4 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation
         }
     }
 }
+#endif

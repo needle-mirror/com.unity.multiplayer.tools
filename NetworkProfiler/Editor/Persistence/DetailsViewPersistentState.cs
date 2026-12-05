@@ -38,24 +38,24 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
 
         public static MostRecentlySelectedItem s_mostRecentlySelectedItem;
 #endif
-        
+
         static int StateObjectHashCode
         {
             get => SessionState.GetInt(nameof(DetailsViewPersistentState), -1);
             set => SessionState.SetInt(nameof(DetailsViewPersistentState), value);
         }
-        
+
         static DetailsViewPersistentState GetOrCreateStateObject()
         {
             if (s_StateObject)
             {
                 return s_StateObject;
             }
-            
-            if(StateObjectHashCode != -1)
+
+            if (StateObjectHashCode != -1)
             {
                 var allStateObjects = Resources.FindObjectsOfTypeAll<DetailsViewPersistentState>();
-                foreach(var stateObject in allStateObjects)
+                foreach (var stateObject in allStateObjects)
                 {
                     if (stateObject.GetHashCode() == StateObjectHashCode)
                     {
@@ -63,7 +63,7 @@ namespace Unity.Multiplayer.Tools.NetworkProfiler.Editor
                     }
                 }
             }
-            
+
             if (!s_StateObject)
             {
                 s_StateObject = CreateInstance<DetailsViewPersistentState>();

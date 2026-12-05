@@ -13,7 +13,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation.Analytics
     }
     // Schema: com.unity3d.data.schemas.editor.analytics.multiplayerToolsNetworkStatsMonitorConfigUpdated_v1
     // Taxonomy: editor.analytics.mpToolsNetStatsMonitorConfigUpdated.v1
-    [AnalyticInfo(eventName: "mpToolsNetStatsMonitorConfigUpdated", vendorKey: "unity.multiplayer.tools", version:1, maxEventsPerHour: 100)]
+    [AnalyticInfo(eventName: "mpToolsNetStatsMonitorConfigUpdated", vendorKey: "unity.multiplayer.tools", version: 1, maxEventsPerHour: 100)]
     internal class ConfigUpdatedAnalytic : IAnalytic, IEquatable<ConfigUpdatedAnalytic>
     {
         public ConfigUpdatedAnalytic(bool isUsingCSS, bool isUsingSettingsOverride, bool isUsingPositionOverride)
@@ -34,7 +34,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation.Analytics
             };
             return true;
         }
-        
+
         public bool Equals(ConfigUpdatedAnalytic other)
         {
             if (other == null)
@@ -46,7 +46,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor.Implementation.Analytics
                    m_IsUsingSettingsOverride == other.m_IsUsingSettingsOverride &&
                    m_IsUsingPositionOverride == other.m_IsUsingPositionOverride;
         }
-        
+
         private readonly bool m_IsUsingCSS;
         private readonly bool m_IsUsingSettingsOverride;
         private readonly bool m_IsUsingPositionOverride;

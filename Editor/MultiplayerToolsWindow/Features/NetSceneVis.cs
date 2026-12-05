@@ -31,7 +31,7 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
             else
             {
                 Debug.LogWarning("Network Scene Visualization overlay not found");
-            }       
+            }
         }
 #else
         public bool IsAvailable => false;

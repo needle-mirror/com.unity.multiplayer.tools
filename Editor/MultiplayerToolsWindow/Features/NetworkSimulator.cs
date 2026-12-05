@@ -14,7 +14,7 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow
 #if UTP_TRANSPORT_2_0_ABOVE && UNITY_NETCODE_GAMEOBJECTS_1_1_ABOVE
         public bool IsAvailable => true;
         public string AvailabilityMessage => "Available";
-        
+
         public void Open()
         {
             InteractedAnalyticHelper.Send(Name);

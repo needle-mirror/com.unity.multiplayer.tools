@@ -190,19 +190,19 @@ namespace Unity.Multiplayer.Tools.Common
                 switch (change)
                 {
                     case PlayModeStateChange.EnteredPlayMode:
-                    {
-                        CreateInstance();
-                        break;
-                    }
-                    case PlayModeStateChange.ExitingPlayMode:
-                    {
-                        if (m_Component != null)
                         {
-                             Object.DestroyImmediate(m_Component.gameObject);
-                             m_Component = null;
+                            CreateInstance();
+                            break;
                         }
-                        break;
-                    }
+                    case PlayModeStateChange.ExitingPlayMode:
+                        {
+                            if (m_Component != null)
+                            {
+                                Object.DestroyImmediate(m_Component.gameObject);
+                                m_Component = null;
+                            }
+                            break;
+                        }
                 }
             }
 

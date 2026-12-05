@@ -9,7 +9,7 @@ namespace Unity.Multiplayer.Tools.MetricTestData
         const float k_LargeMax = 20f;
         const float k_MediumMax = 10f;
         const float k_SmallMax = 5f;
-        const float k_MinRtt =  30e-3f;
+        const float k_MinRtt = 30e-3f;
         const float k_MaxRtt = 200e-3f;
 
         const float k_Percent = 1e-2f;

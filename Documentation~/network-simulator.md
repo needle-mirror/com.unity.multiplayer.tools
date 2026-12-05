@@ -65,7 +65,7 @@ The Network Simulator tool comes packaged with configuration presets that simula
 The Network Simulator tool allows you to create any number of custom network configuration presets. To create a custom network configuration preset:
 
 1. Right-click on the **Assets** folder in the **Project** tab.
-2. Select **Create** > **Multiplayer** > **NetworkSimulatorPresetAsset**.
+2. Select **Create** > **Multiplayer** > **Network Simulator Preset Asset**.
 3. Select the NetworkSimulatorPreset from the **Assets** folder.
 4. Edit the parameters in the **Inspector** tab. The parameters allow you to set the name, description, packet delay, packet jitter, and packet loss (as a percentage and interval).
 

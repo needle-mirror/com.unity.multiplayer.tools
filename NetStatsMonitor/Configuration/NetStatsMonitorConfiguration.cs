@@ -10,7 +10,7 @@ namespace Unity.Multiplayer.Tools.NetStatsMonitor
     /// </summary>
     [CreateAssetMenu(
         fileName = "NetStatsMonitorConfiguration",
-        menuName = "Multiplayer/NetStatsMonitorConfiguration",
+        menuName = "Multiplayer/Net Stats Monitor Configuration",
         order = 900)]
     public class NetStatsMonitorConfiguration : ScriptableObject
     {

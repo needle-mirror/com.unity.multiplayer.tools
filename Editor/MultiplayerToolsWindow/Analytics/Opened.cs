@@ -26,7 +26,7 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow.Analytics
         public bool TryGatherData(out IAnalytic.IData data, out Exception error)
         {
             error = null;
-            data= new OpenedData
+            data = new OpenedData
             {
                 installedDependencies = m_InstalledDependencies
             };

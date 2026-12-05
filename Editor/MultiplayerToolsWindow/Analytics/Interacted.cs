@@ -10,17 +10,17 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow.Analytics
     {
         public string toolName;
     }
-    
+
     [Serializable]
     internal class InteractedWithEnabledData : IAnalytic.IData
     {
         public string toolName;
         public bool isToolEnabled;
     }
-    
+
     // Schema: com.unity3d.data.schemas.editor.analytics.multiplayerToolsToolsWindowInteracted_v1
     // Taxonomy: editor.analytics.mpToolsToolsWindowInteracted.v1
-    [AnalyticInfo(eventName: "mpToolsToolsWindowInteracted", vendorKey: "unity.multiplayer.tools", version:1, maxEventsPerHour: 1000)]
+    [AnalyticInfo(eventName: "mpToolsToolsWindowInteracted", vendorKey: "unity.multiplayer.tools", version: 1, maxEventsPerHour: 1000)]
     internal class InteractedAnalytic : IAnalytic
     {
         public InteractedAnalytic(string toolName, bool? isToolEnabled = null)
@@ -45,7 +45,7 @@ namespace Unity.Multiplayer.Tools.Editor.MultiplayerToolsWindow.Analytics
             {
                 toolName = m_ToolName,
             };
-            
+
             return true;
         }
 

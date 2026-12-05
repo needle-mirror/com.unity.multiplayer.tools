@@ -7,7 +7,7 @@ namespace Unity.Multiplayer.Tools.NetworkSimulator.Runtime
     /// </summary>
     [CreateAssetMenu(
         fileName = nameof(NetworkSimulatorPresetAsset),
-        menuName = "Multiplayer/" + nameof(NetworkSimulatorPresetAsset))]
+        menuName = "Multiplayer/Network Simulator Preset Asset")]
     public class NetworkSimulatorPresetAsset : ScriptableObject, INetworkSimulatorPreset
     {
         /// <summary>

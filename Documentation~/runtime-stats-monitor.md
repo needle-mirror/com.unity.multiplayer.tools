@@ -63,7 +63,7 @@ OR
 #### Configure your own Display Elements presets
 
 1. Select the **Assets** folder under the **Project** tab.
-2. Right-click in the **Assets** folder, then navigate to **Create** > **Multiplayer** and click on **NetStatsMonitorConfiguration**.
+2. Right-click in the **Assets** folder, then navigate to **Create** > **Multiplayer** and click on **Net Stats Monitor Configuration**.
 3. The configuration script appears under the **Assets** folder and also opens in the **Inspector** tab.
 4. From the **Inspector** tab, you can use the + or - symbols to add each Display Element you want to include in this preset. Each field is configurable from here.
 5. Once configured, you can add your Display Elements configuration preset to your RNSM `GameObject` by selecting the RNSM `GameObject` to appear in the **Inspector** tab.
